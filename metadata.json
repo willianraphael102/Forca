@@ -1,0 +1,6 @@
+{
+  "name": "Forca na Folha",
+  "description": "Jogo da forca multiplayer online com visual de caderno quadriculado, salas por código ou link, modo revezamento, palavras prontas, chat em tempo real e ranking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

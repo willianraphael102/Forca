@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Patrick Hand", cursive, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #faf9f5;
+  --color-paper-sheet: #ffffff;
+  --color-paper-warm: #f3f1ea;
+  --color-grid: #dce5f0;
+  --color-margin: #e8b4b8;
+  --color-ink: #1e293b;
+  --color-ink-muted: #526071;
+  --color-ink-blue: #1d4ed8;
+  --color-ink-blue-dark: #1e40af;
+  --color-ink-red: #dc2626;
+  --color-ink-green: #047857;
+  --color-highlighter: #fde68a;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+  }
+
+  body {
+    background-image:
+      linear-gradient(to right, rgba(220, 229, 240, 0.72) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(220, 229, 240, 0.72) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-ink-blue);
+    outline-offset: 2px;
+  }
+}
+
+.font-hand {
+  font-family: var(--font-display);
+}
+
+.notebook-margin-lines {
+  position: relative;
+}
+
+@media (min-width: 1120px) {
+  .notebook-margin-lines::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: max(28px, calc(50% - 620px));
+    width: 1.5px;
+    background-color: rgba(232, 180, 184, 0.9);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.paper-card {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 0 rgba(30, 41, 59, 0.08);
+}
+
+.paper-card-ink {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #1e293b;
+  box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.14);
+}
+
+.highlighter-mark {
+  background-image: linear-gradient(
+    transparent 52%,
+    rgba(253, 230, 138, 0.85) 52%,
+    rgba(253, 230, 138, 0.85) 92%,
+    transparent 92%
+  );
+  padding-inline: 0.2em;
+}
+
+.hand-underline {
+  border-bottom: 2.5px solid #1e293b;
+  border-bottom-left-radius: 255px 8px;
+  border-bottom-right-radius: 18px 225px;
+}
+
+.sketch-stroke {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: sketch-draw 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.letter-pop {
+  animation: letter-pop 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.strike-diagonal {
+  position: relative;
+}
+
+.strike-diagonal::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 50%;
+  height: 2px;
+  background-color: #dc2626;
+  transform: rotate(-18deg);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+@keyframes sketch-draw {
+  from {
+    stroke-dashoffset: 420;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes letter-pop {
+  from {
+    transform: translateY(-4px) scale(0.92);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-stroke,
+  .letter-pop {
+    animation: none;
+  }
+}
